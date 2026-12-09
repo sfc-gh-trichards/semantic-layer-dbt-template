@@ -98,3 +98,4 @@ Once the semantic layer covers the main tables, turn off direct table access for
 
 - This is the pattern from before dbt Projects on Snowflake and DCM. It needs dbt-core 1.10+ and dbt-snowflake, run anywhere (Airflow here).
 - The sample data in the examples is fictional.
+- Licensed under Apache 2.0 (see `LICENSE`).
