@@ -1,0 +1,21 @@
+# The last matching line wins. Owners must approve changes to what they own.
+
+# Default: the platform team reviews everything else.
+*                                                   @your-org/data-platform
+
+# Shared plumbing: materializations, tests, core dbt files and DAGs.
+/dbt/macros/                                        @your-org/data-platform
+/dbt/tests/                                         @your-org/data-platform
+/dbt/dbt_project.yml                                @your-org/data-platform
+/dags/                                              @your-org/data-platform
+
+# One owner per semantic view. A definition can't change without them.
+/dbt/models/semantic_views/orders_semantic_view.*   @your-org/core-bi
+/dbt/models/semantic_views/nps_semantic_view.*      @your-org/cx-analytics
+
+# One owner per agent, usually the same team as its semantic view.
+/dbt/models/agents/orders_agent.sql                 @your-org/core-bi
+/dbt/models/agents/nps_agent.sql                    @your-org/cx-analytics
+
+# Skills change how agents and people work with all of the above.
+/skills/                                            @your-org/data-platform

@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: orders_semantic_view
+    description: |
+      Orders, net demand, AOV and margin at order-line grain. Owner: Core BI.
+    data_tests:
+      - test_semantic_view:
+          arguments:
+            dimensions:
+              - order_items.order_week
+              - sites.site_name
+            metrics:
+              - order_items.total_net_demand
+              - order_items.order_count
+              - order_items.aov
+            view_where: "order_items.order_date >= dateadd(day, -14, current_date) and order_items.order_type <> 'TEST'"

@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: commerce
+    database: "{{ var('source_database') }}"
+    schema: "{{ var('source_schema') }}"
+    tables:
+      - name: fact_order_item
+        description: One row per order line.
+      - name: dim_site
+        description: One row per selling site.
+      - name: fact_nps_response
+        description: One row per order and survey response.
+      - name: fact_post_order
+        description: One row per order, with what happened after it shipped.

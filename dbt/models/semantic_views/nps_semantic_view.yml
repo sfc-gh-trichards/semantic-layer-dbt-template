@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: nps_semantic_view
+    description: |
+      NPS survey responses and post-order outcomes (wrong item, late, return, CS contact). Owner: CX.
+    data_tests:
+      - test_semantic_view:
+          arguments:
+            dimensions:
+              - nps.response_week
+            metrics:
+              - nps.responses
+              - nps.nps_value
+              - nps.nps_standard_error
+            view_where: "nps.is_primary_survey and nps.response_date >= dateadd(day, -35, current_date)"
+      - test_semantic_view:
+          arguments:
+            dimensions:
+              - post_order.po_order_week
+              - post_order.po_dc
+            metrics:
+              - post_order.order_count
+              - post_order.wrong_item_rate
+              - post_order.contact_rate
+            view_where: "post_order.order_type <> 'TEST' and post_order.po_order_date >= dateadd(day, -35, current_date)"

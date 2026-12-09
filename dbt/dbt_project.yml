@@ -1,0 +1,26 @@
+name: semantic_layer
+version: "1.0.0"
+config-version: 2
+require-dbt-version: ">=1.10.0"
+
+profile: semantic_layer
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Where the modeled tables live, and the warehouse agents run their SQL on.
+  source_database: ANALYTICS
+  source_schema: MARTS
+  agent_warehouse: ANALYTICS_WH
+
+models:
+  semantic_layer:
+    +transient: false
+    +copy_grants: true
+    semantic_views:
+      +schema: semantic_views
+    agents:
+      +schema: agents

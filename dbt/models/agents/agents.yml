@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: orders_agent
+    description: |
+      Cortex Agent over orders_semantic_view. Owner: Core BI.
+    data_tests:
+      - agent_exists
+  - name: nps_agent
+    description: |
+      Cortex Agent over nps_semantic_view. Owner: CX.
+    data_tests:
+      - agent_exists

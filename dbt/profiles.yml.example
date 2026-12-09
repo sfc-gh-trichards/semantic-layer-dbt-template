@@ -1,0 +1,25 @@
+# Copy to ~/.dbt/profiles.yml. Airflow writes the same file from its secrets.
+# dev and prod differ only by database, so a change is tested exactly as it will ship.
+semantic_layer:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      authenticator: externalbrowser
+      role: SEMANTIC_LAYER_DEV_RL
+      database: SEMANTIC_LAYER_DEV
+      warehouse: ANALYTICS_WH
+      schema: staging
+      threads: 4
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: SEMANTIC_LAYER_PROD_RL
+      database: SEMANTIC_LAYER
+      warehouse: ANALYTICS_WH
+      schema: staging
+      threads: 8
